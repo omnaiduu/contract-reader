@@ -1,0 +1,16 @@
+[project]
+name = "contract-reader"
+version = "1.0.0"
+description = "Training Nemotron 3.5 Lightning to copy key clauses from contracts and ignore instructions hidden inside them"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+run = ["openai", "tokenizers<1"]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "reader"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["reader/harness"]
