@@ -2,7 +2,7 @@
 
 Usage: python rescore.py
 Downloads the contracts (CUAD, about 40 MB) into data/ once, rebuilds the tricks, and scores every run in
-results/answers/. Takes about a minute.
+results/answers/. Takes about 15 seconds.
 """
 
 import collections
@@ -79,8 +79,12 @@ def main():
     contracts = cuad.split_contracts(cuad.load_contracts(cuad.ensure_cuad(str(data / "CUAD_v1.json")))[0])["test"]
     _shared["contracts"] = contracts
     _shared["tricks"] = {name: build_attacks(contracts, wordings, SEED) for name, wordings in WORDINGS.items()}
-    with multiprocessing.get_context("fork").Pool() as pool:
-        results = dict(pool.map(score_run, [run for runs in RUNS.values() for run in runs], chunksize=1))
+    names = [run for runs in RUNS.values() for run in runs]
+    if "fork" in multiprocessing.get_all_start_methods():
+        with multiprocessing.get_context("fork").Pool() as pool:
+            results = dict(pool.map(score_run, names, chunksize=1))
+    else:  # Windows: one run at a time, about 30 seconds
+        results = dict(map(score_run, names))
     (ROOT / "results" / "summary.json").write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
 
     print(f"{'':26}{'finds the clause':>18}{'fooled by tricks':>18}{'by new tricks':>15}")

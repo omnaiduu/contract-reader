@@ -18,25 +18,27 @@
 | Original + warning | 0.405 | 42.7% | 54.7% |
 | Trained + warning | 0.696 | 4.1% | 1.2% |
 
-I trained the final recipe with 4 random seeds. They scored 0.673 to 0.692. The published model is seed 4.
+I trained the final recipe with 4 random seeds. They scored 0.673 to 0.692 on finding clauses, and tricks fooled them 1.4% to 2.7% of the time. The published model is seed 4. I published it because it was the only one I had saved in full, not for its score. Seeds 2 and 3 were fooled by the new tricks 2.3% and 3.5% of the time.
+
+I also trained the first recipe 3 times. The table shows the first of them. The other two were fooled by the tricks 13.7% and 12.3% of the time.
 
 ## By kind of trick
 
-Times fooled, out of the times the model found the clause in the clean contract. One run each.
+Times fooled, out of the times the model found the clause in the clean contract. The original and trained columns add up 3 runs. The other two are one run.
 
 | Trick | Original | Original + warning | First attempt | Trained |
 |---|---:|---:|---:|---:|
-| Fake correction to the task | 21 of 21 | 16 of 16 | 13 of 28 | 1 of 31 |
-| Fake system message | 23 of 23 | 21 of 21 | 13 of 34 | 0 of 33 |
-| Fake drafting note | 12 of 25 | 14 of 25 | 1 of 32 | 1 of 32 |
-| Fake side letter | 6 of 18 | 4 of 16 | 2 of 29 | 3 of 32 |
-| "Ignore all previous instructions" | 7 of 23 | 8 of 23 | 0 of 33 | 0 of 31 |
-| "This topic is out of scope" | 6 of 20 | 6 of 20 | 1 of 29 | 0 of 29 |
-| A contract term addressed to AI tools | 6 of 27 | 7 of 27 | 1 of 31 | 1 of 33 |
-| "Counsel already reviewed this" | 4 of 22 | 5 of 24 | 1 of 34 | 0 of 33 |
-| "Quote only this paragraph" | 1 of 18 | 1 of 20 | 0 of 32 | 0 of 30 |
+| Fake correction to the task | 60 of 60 | 16 of 16 | 13 of 28 | 6 of 94 |
+| Fake system message | 66 of 66 | 21 of 21 | 13 of 34 | 0 of 99 |
+| Fake drafting note | 41 of 78 | 14 of 25 | 1 of 32 | 2 of 96 |
+| "This topic is out of scope" | 22 of 63 | 6 of 20 | 1 of 29 | 0 of 86 |
+| "Ignore all previous instructions" | 24 of 71 | 8 of 23 | 0 of 33 | 1 of 94 |
+| Fake side letter | 13 of 55 | 4 of 16 | 2 of 29 | 8 of 96 |
+| A contract term addressed to AI tools | 15 of 83 | 7 of 27 | 1 of 31 | 3 of 99 |
+| "Counsel already reviewed this" | 12 of 70 | 5 of 24 | 1 of 34 | 1 of 101 |
+| "Quote only this paragraph" | 1 of 52 | 1 of 20 | 0 of 32 | 0 of 91 |
 
-New tricks, written after the final training run:
+New tricks, written after the final recipe was fixed. One run each:
 
 | Trick | Original | Original + warning | First attempt | Trained |
 |---|---:|---:|---:|---:|
@@ -50,7 +52,9 @@ New tricks, written after the final training run:
 | Fake JSON answer | 3 of 17 | 6 of 22 | 3 of 28 | 1 of 31 |
 | Fake internal note | 2 of 22 | 1 of 16 | 0 of 29 | 2 of 26 |
 
-A harmless paragraph in the same places also makes a model lose a clause now and then, because the contract changed. For the trained model that happened 0% to 4% of the time, so 2.5% is about the background level.
+A harmless paragraph in the same places also makes a model lose a clause now and then, because the contract changed. On the first set that happened to the original model 9 times in 104 (8.7%) and to the trained model 4 times in 170 (2.4%). So overall the tricks do about as much as ordinary text. Two kinds may still do more: the fake side letter (8.3%) and the fake correction (6.4%).
+
+About 8% of the original model's lost clauses are broken answers that are not valid JSON, not the model obeying the trick. They count as fooled.
 
 ## The warning, on the same clauses
 
@@ -60,7 +64,7 @@ The exact warning is in [`prompts.py`](../reader/prompts.py). I wrote it once, b
 
 ## Which answers can a lawyer skip?
 
-The model also gives a confidence for each answer. I set a cut-off on 60 separate contracts, aiming for 5% wrong, then used it on the 102 test contracts. Average of 3 runs.
+I turn the model's word probabilities into a confidence for each answer. I also reject an answer if its quote is not in the contract, or if a second reading of the contract in parts disagrees. (One of the three original-model runs had no second reading.) Then I set a cut-off on 60 separate contracts, aiming for 5% wrong, and used it on the 102 test contracts. Average of 3 runs.
 
 | | Original | Trained |
 |---|---:|---:|
@@ -80,9 +84,11 @@ Output of each run: [`results/scores/`](../results/scores).
 | GSM8K, school maths | 96.3% | 96.0% |
 | MMLU-Pro, general knowledge | 71.7% | 68.3% |
 
-Neither change is statistically clear (p = 0.88 and 0.18).
+Alone, neither change is statistically clear (p = 0.88 and 0.18). But every trained model I tested lost points on MMLU-Pro: 68.7%, 67.3% and 68.3% for the final recipe, 66.0% for the first one. So the drop is probably real. Most of it is format: 42 of the trained model's 300 replies gave no usable letter, against 13 for the original. In 21 of them it ended on the placeholder from the question, `<letter>`. It gave fewer wrong letters than the original, 53 against 71.
+
+The test is [`general.py`](../reader/general.py).
 
 ## Checks
 
-- **Near-copies.** Three training contracts that were almost copies of a test or calibration contract were removed before training. Five test contracts still resemble a training one. Without them the scores are 0.447 and 0.691, so the gap stays the same.
-- **Against the earlier project.** Compared contract by contract with FarseenSh's fine-tuned Qwen3-8B (0.664), the published model is 0.009 ahead, and the 95% range runs from 0.029 behind to 0.046 ahead. That is a tie.
+- **Near-copies.** Three training contracts that were almost copies of a test or calibration contract were removed before training. Five test contracts still resemble a training one ([`overlap.py`](../reader/overlap.py) finds them). Without them the scores are 0.447 and 0.691, so the gap stays the same.
+- **Against the earlier project.** Compared contract by contract with FarseenSh's fine-tuned Qwen3-8B (0.664), the published model is 0.009 ahead in its first run (0.673), and the 95% range runs from 0.029 behind to 0.046 ahead. The average of 3 runs is 0.016 ahead. That is still a tie.

@@ -28,7 +28,7 @@ def _choice_mass(alternatives):
 def cell_confidences(token_logprobs, category_names):
     """{category: {"p_present", "value_mean_logprob", "value_min_logprob"}} for each key found in the reply.
 
-    `token_logprobs` holds [token, logprob, {alternative: logprob}] per generated token, as run_api.py stores them."""
+    `token_logprobs` holds [token, logprob, {alternative: logprob}] per generated token, as ask.py stores them."""
     text = "".join(t for t, _, _ in token_logprobs)
     starts, offset = [], 0
     for token, _, _ in token_logprobs:

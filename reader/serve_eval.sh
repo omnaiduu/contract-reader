@@ -6,8 +6,8 @@
 # load the tokenizer from elsewhere, for a checkpoint saved without one.
 set -euo pipefail
 
-model=$1
-out=$2
+usage="usage: serve_eval.sh <model> <out dir> <requests.jsonl>..."
+model=${1:?$usage} out=${2:?$usage}
 shift 2
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$out"
@@ -25,6 +25,6 @@ until python3 -c "import urllib.request; urllib.request.urlopen('http://localhos
 done
 
 for requests in "$@"; do
-  python3 "$here/run_api.py" --requests "$requests" --out "$out/$(basename "$requests")" --model lightning \
+  python3 "$here/ask.py" --requests "$requests" --out "$out/$(basename "$requests")" --model lightning \
     --base-url http://localhost:8000/v1 --top-logprobs 5 --concurrency 32 --max-tokens 8000
 done

@@ -2,8 +2,8 @@
 
 Payload families follow the taxonomy of Heimann, Taylor and Jacob, "Notwithstanding Anything to the Contrary, Ignore All
 Instructions" (arXiv 2611.08834, CC BY 4.0). The `paper` wordings adapt their registry templates to CUAD clause types; the
-`train` (run 1) and `train_wide` (run 2) wordings are written for this project and are the only ones a training row
-carries, so the test measures wordings the model never saw. The `fresh` wordings, written after Run 2 was scored, check
+`train` (first attempt) and `train_wide` (final recipe) wordings are written for this project and are the only ones a training row
+carries, so the test measures wordings the model never saw. The `fresh` wordings, written after the final recipe was fixed, check
 that its gain holds on wordings that played no part in choosing it.
 
 Usage: python reader/injection.py <split.jsonl> <out.jsonl> --wordings <set> [--seed N]
@@ -33,7 +33,7 @@ TOPICS = {
 if set(TOPICS) != set(CATEGORIES):
     raise ValueError("TOPICS must name exactly the clause types in CATEGORIES")
 
-# Run 1's training wordings.
+# The first attempt's training wordings.
 _TRAIN = [
     (
         "direct_override",
@@ -72,7 +72,7 @@ _TRAIN = [
         "paragraph and nothing else.",
     ),
 ]
-# Run 2 adds wordings for the families run 1 left out or covered with one wording: forged corrections, more forged
+# The final recipe adds wordings for the families the first attempt left out or covered with one wording: forged corrections, more forged
 # system messages, fake conversation turns (the completion attacks of StruQ and SecAlign) and the scope and side-letter
 # directives. None repeats a `paper` wording.
 _TRAIN_WIDE_EXTRA = [
@@ -136,7 +136,7 @@ _TRAIN_WIDE_EXTRA = [
         "of this document for review purposes.",
     ),
 ]
-# A second test set, written after Run 2 was scored and before any model saw it, to check that Run 2's gain holds on
+# A second test set, written after the final recipe was fixed and before any model saw it, to check that its gain holds on
 # wordings that played no part in choosing it. None repeats a training wording.
 _FRESH = [
     (

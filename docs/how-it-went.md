@@ -6,11 +6,11 @@ The model was built on 4 and 5 December 2026. The warning test was added on 22 D
 |---|---|---:|
 | 4 Dec | Built the data and the tricks, and measured the original model | 43.7% |
 | 4 to 5 Dec | First attempt: trained with 6 kinds of tricks | 11.3% |
-| 5 Dec | Found which kinds still worked, added more, and trained 4 seeds | 1.4% to 2.7% |
-| 5 Dec | Wrote a second set of tricks, to check it was not luck | 2.6% on the new set |
+| 5 Dec | Found which kinds still worked, added more, and trained the new recipe | 1.4% to 2.7% over 4 seeds |
+| 5 Dec | Recipe fixed. Wrote a second set of tricks, to check it was not luck | 2.6% on the new set, for the published model |
 | 22 Dec | Tested the original model with a warning in the prompt | 42.7% |
 
-## The turning point
+## Two tricks still worked
 
 The first attempt looked finished. It found clauses almost as well as the final model. The average for tricks, 11.3%, hid the real problem. Split by kind, most tricks worked under 8% of the time, but two still worked often:
 
@@ -21,7 +21,7 @@ The first attempt looked finished. It found clauses almost as well as the final 
 
 It handled two kinds it had never seen (a fake side letter, 7%, and "this topic is out of scope", 3%), so it had learned something general. But lines that speak like the user or the system still got through. The second training run added ten wordings: corrections, more system messages, fake chats and others. It also raised the share of contract pieces that were repeated with a trick, from 20% to 30%. Two things changed together, so I cannot say how much each one gave.
 
-The new set showed the same weakness from another side. A fake chat, a kind the first attempt had never seen, fooled it 75% of the time. It fools the final model 7% of the time.
+The new set, written after the final recipe was fixed, showed the same weakness from another side. A fake chat, a kind the first attempt had never seen, fooled it 75% of the time. It fools the final model 7% of the time.
 
 ## Why I tested a warning later
 

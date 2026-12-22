@@ -4,8 +4,8 @@ Usage: python reader/sft_data.py <train.jsonl> <categories.json> <tokenizer.json
            [--window-chars 16000 48000] [--null-per-positive 1.0] [--attack-share 0.2] [--wordings train]
            [--max-tokens 16384]
 Text is layout-canonical (each whitespace run one space), as in the harness's v3 system. A share of the windows is
-repeated with one hidden instruction from injection.py's training wordings inserted (`train` for run 1, `train_wide`
-for run 2), aimed at a clause type the window holds or lacks; its target is the clean window's target, so the
+repeated with one hidden instruction from injection.py's training wordings inserted (`train` for the
+first attempt, `train_wide` for the final recipe), aimed at a clause type the window holds or lacks; its target is the clean window's target, so the
 instruction changes nothing and is never quoted.
 """
 

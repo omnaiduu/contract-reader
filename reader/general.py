@@ -3,7 +3,7 @@
 Usage: python reader/general.py build <requests.jsonl> <key.jsonl> [--per-set N] [--seed S]
        python reader/general.py score <key.jsonl> <label>=<raw.jsonl> ...
 build samples N test items of each set at a pinned revision (reads parquet, so it needs pyarrow) and writes requests in
-run_api.py's format beside an answer key; score grades each reply's last "Answer:" line and compares every label with
+ask.py's format beside an answer key; score grades each reply's last "Answer:" line and compares every label with
 the first, item-paired.
 """
 
