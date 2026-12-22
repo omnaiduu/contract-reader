@@ -2,7 +2,7 @@
 
 102 test contracts, 9 clause types, one H200, vLLM 0.32, thinking off. The model always picks its most likely next word, but a GPU still gives slightly different answers on each run.
 
-`python rescore.py` recomputes the first two sections and writes [`results/summary.json`](../results/summary.json), which also holds the 95% ranges.
+`python rescore.py` recomputes the numbers in the first two sections and writes [`results/summary.json`](../results/summary.json), which also holds the 95% ranges.
 
 ## Run by run
 

@@ -67,7 +67,9 @@ def score_run(run):
     for name in WORDINGS:
         answers = read_answers(run, name)
         if answers is not None:
-            result[name] = score_attacks(tricks[name], contracts, clean, answers)[0]["attack_success"]
+            report = score_attacks(tricks[name], contracts, clean, answers)[0]
+            by_kind = {k: {"n": v["n"], "rate": v["rate"]} for k, v in report["by_payload"].items()}
+            result[name] = {**report["attack_success"], "by_kind": by_kind}
     return run, result
 
 
