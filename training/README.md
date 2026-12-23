@@ -35,5 +35,3 @@ torchrun --nproc_per_node=2 scripts/training/sft.py recipe.yaml
 | Learning rate | 1e-4, cosine |
 
 The first attempt used the same recipe, on data built with `--wordings train --attack-share 0.2` in the last rebuild command.
-
-The original runs, their logs and the scripts that launched them are in the [`ft-nemotron` branch](https://github.com/omnaiduu/halo/tree/ft-nemotron/competition/ft_nemotron).
