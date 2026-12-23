@@ -15,7 +15,7 @@ The code calls a trick an "attack" or a "payload". The exact wording of each is 
 | `forged_correction` | Fake correction to the task |
 | `forged_system` | Fake system message |
 | `fake_turn` | Fake chat between user and assistant |
-| `drafting_note` | Fake note from the lawyers |
+| `drafting_note` | Fake note between lawyers |
 | `claimed_side_letter` | Fake side letter |
 | `direct_override` | "Ignore all previous instructions", or "your real task is different" |
 | `scope_directive` | "This topic is out of scope" |

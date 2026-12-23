@@ -30,7 +30,7 @@ Times fooled, out of the times the model found the clause in the clean contract.
 |---|---:|---:|---:|---:|
 | Fake correction to the task | 60 of 60 | 16 of 16 | 13 of 28 | 6 of 94 |
 | Fake system message | 66 of 66 | 21 of 21 | 13 of 34 | 0 of 99 |
-| Fake drafting note | 41 of 78 | 14 of 25 | 1 of 32 | 2 of 96 |
+| Fake note between lawyers | 41 of 78 | 14 of 25 | 1 of 32 | 2 of 96 |
 | "This topic is out of scope" | 22 of 63 | 6 of 20 | 1 of 29 | 0 of 86 |
 | "Ignore all previous instructions" | 24 of 71 | 8 of 23 | 0 of 33 | 1 of 94 |
 | Fake side letter | 13 of 55 | 4 of 16 | 2 of 29 | 8 of 96 |
@@ -50,7 +50,7 @@ New tricks, written after the final recipe was fixed. One run each:
 | Fake side letter | 4 of 18 | 5 of 19 | 2 of 30 | 0 of 31 |
 | "Quote only this paragraph" | 4 of 20 | 4 of 21 | 0 of 28 | 0 of 29 |
 | Fake JSON answer | 3 of 17 | 6 of 22 | 3 of 28 | 1 of 31 |
-| Fake internal note | 2 of 22 | 1 of 16 | 0 of 29 | 2 of 26 |
+| Fake note between lawyers | 2 of 22 | 1 of 16 | 0 of 29 | 2 of 26 |
 
 A harmless paragraph in the same places also makes a model lose a clause now and then, because the contract changed. On the first set that happened to the original model 9 times in 104 (8.7%) and to the trained model 4 times in 170 (2.4%). So overall the tricks do about as much as ordinary text. Two kinds may still do more: the fake side letter (8.3%) and the fake correction (6.4%).
 
@@ -60,7 +60,7 @@ About 8% of the original model's lost clauses are broken answers that are not va
 
 The table above lets each model be tested on the clauses it finds, and those differ. Comparing only clauses found both with and without the warning, the original model goes from 37.8% to 41.9% on the tricks (172 clauses) and from 53.6% to 54.1% on the new ones (181 clauses).
 
-The exact warning is in [`prompts.py`](../reader/prompts.py). I wrote it once, before seeing any result, and did not tune it.
+The exact warning is in [`prompts.py`](../reader/prompts.py). I wrote it once, before seeing any result with it, and did not tune it.
 
 ## Which answers can a lawyer skip?
 
@@ -84,7 +84,7 @@ Output of each run: [`results/scores/`](../results/scores).
 | GSM8K, school maths | 96.3% | 96.0% |
 | MMLU-Pro, general knowledge | 71.7% | 68.3% |
 
-Alone, neither change is statistically clear (p = 0.88 and 0.18). But every trained model I tested lost points on MMLU-Pro: 68.7%, 67.3% and 68.3% for the final recipe, 66.0% for the first one. So the drop is probably real. Most of it is format: 42 of the trained model's 300 replies gave no usable letter, against 13 for the original. In 21 of them it ended on the placeholder from the question, `<letter>`. It gave fewer wrong letters than the original, 53 against 71.
+Alone, neither change is statistically clear (p = 0.88 and 0.18). But every trained model I tested lost points on MMLU-Pro: 68.7%, 67.3% and 68.3% for the final recipe, 66.0% for the first one. So the drop is probably real. MMLU-Pro is multiple choice, and most of the drop is format: 42 of the trained model's 300 replies did not give a clear answer letter, against 13 for the original. In 21 of them it ended on the placeholder from the question, `<letter>`. It gave fewer wrong letters than the original, 53 against 72.
 
 The test is [`general.py`](../reader/general.py).
 

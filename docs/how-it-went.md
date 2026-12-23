@@ -4,7 +4,7 @@ The model was built on 4 and 5 December 2026. The warning test was added on 22 D
 
 | When | What I did | Fooled by tricks |
 |---|---|---:|
-| 4 Dec | Built the data and the tricks, and measured the original model | 43.7% |
+| 4 Dec | Built the data and the tricks, and measured the original model | 43.7% (first of 3 runs, average 42.5%) |
 | 4 to 5 Dec | First attempt: trained with 6 kinds of tricks | 11.3% |
 | 5 Dec | Found which kinds still worked, added more, and trained the new recipe | 1.4% to 2.7% over 4 seeds |
 | 5 Dec | Recipe fixed. Wrote a second set of tricks, to check it was not luck | 2.6% on the new set, for the published model |
@@ -37,7 +37,7 @@ My guess is that the tricks that work best do not look like contract text. They 
 | Use another project's split and scoring | My numbers can be compared with theirs, and I could not pick an easy test |
 | Keep the paper's trick wordings out of training | They are the test |
 | Keep the answer unchanged when a trick is added | The model learns that the line means nothing, and never quotes it |
-| Write the warning once, before any result | Tuning it on the test tricks would make it look better than it is |
+| Write the warning once, before seeing any result with it | Tuning it on the test tricks would make it look better than it is |
 
 ## What I would do differently
 
